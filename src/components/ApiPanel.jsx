@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import Panel from './Panel.jsx';
 
-const API_URL =
-  'https://itunes.apple.com/search?term=opeth&entity=album&limit=5';
+const API_URL = import.meta.env.VITE_API_URL;
 
 function ApiPanel() {
   const [items, setItems] = useState([]);
@@ -14,6 +13,10 @@ function ApiPanel() {
 
     async function loadItems() {
       try {
+        if (!API_URL) {
+          throw new Error('VITE_API_URL is not configured');
+        }
+
         const response = await fetch(API_URL, {
           signal: controller.signal,
         });

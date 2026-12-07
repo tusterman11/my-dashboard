@@ -12,7 +12,7 @@ const filterOptions = [
 ];
 
 function ListPage() {
-  const { opeth } = useOpeth();
+  const { opeth, resetOpeth } = useOpeth();
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -32,6 +32,12 @@ function ListPage() {
       (firstRecord, secondRecord) =>
         Number(firstRecord.year) - Number(secondRecord.year),
     );
+
+  function handleReset() {
+    if (window.confirm('Voltar para a lista inicial do arquivo de dados?')) {
+      resetOpeth();
+    }
+  }
 
   return (
     <>
@@ -97,6 +103,13 @@ function ListPage() {
             Nenhum álbum encontrado.
           </p>
         )}
+        <button
+          type="button"
+          onClick={handleReset}
+          className="mt-4 text-sm text-muted underline hover:text-primary"
+        >
+          Restaurar dados iniciais
+        </button>
       </Panel>
     </>
   );

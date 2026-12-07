@@ -28,11 +28,29 @@ function OpethProvider({ children }) {
     setOpeth((currentOpeth) => [...currentOpeth, newOpeth]);
   }
 
+  function updateOpeth(id, changes) {
+    setOpeth((currentOpeth) =>
+      currentOpeth.map((album) =>
+        album.id === id ? { ...album, ...changes } : album,
+      ),
+    );
+  }
+
+  function deleteOpeth(id) {
+    setOpeth((currentOpeth) => currentOpeth.filter((album) => album.id !== id));
+  }
+
   function resetOpeth() {
     setOpeth(initialOpeth);
   }
 
-  const value = { opeth, addOpeth, resetOpeth };
+  const value = {
+    opeth,
+    addOpeth,
+    updateOpeth,
+    deleteOpeth,
+    resetOpeth,
+  };
 
   return <OpethContext value={value}>{children}</OpethContext>;
 }

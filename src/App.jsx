@@ -5,6 +5,7 @@ import ListPage from './pages/ListPage.jsx';
 import { Routes, Route } from 'react-router-dom';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import NewSong from './pages/NewSong.jsx';
+import EditAlbum from './pages/EditAlbum.jsx';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/lista" element={<ListPage />} />
           <Route path="/novo" element={<NewSong />} />
+          <Route path="/editar/:id" element={<EditAlbum />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

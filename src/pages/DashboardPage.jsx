@@ -5,6 +5,7 @@ import StatusBadge from '../components/StatusBadge.jsx';
 import DetailsToggle from '../components/DetailsToggle.jsx';
 import ListItem from '../components/ListItem.jsx';
 import SummaryCard from '../components/SummaryCard.jsx';
+import ApiPanel from '../components/ApiPanel.jsx';
 import { Link } from 'react-router-dom';
 import { opethEras } from '../data/opeth.js';
 import { useOpeth } from '../context/OpethContext';
@@ -90,6 +91,7 @@ function DashboardPage() {
           See All ({opeth.length})
         </Link>
       </Panel>
+      <ApiPanel />
     </>
   );
 }

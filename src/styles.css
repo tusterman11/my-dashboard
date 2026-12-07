@@ -20,3 +20,10 @@
 body {
   min-width: 320px;
 }
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}

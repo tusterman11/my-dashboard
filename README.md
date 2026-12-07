@@ -6,8 +6,6 @@ Projeto da UC15 do curso Técnico em Desenvolvimento de Sistemas do Senac.
 
 **Site no ar:** https://opeth-archive.netlify.app
 
-![Painel do Opeth Archive em desktop](docs/screenshot.png)
-
 ## Funcionalidades
 
 - cadastro, edição e exclusão de álbumes com confirmação antes de excluir

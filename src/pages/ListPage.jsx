@@ -3,6 +3,7 @@ import Menu from '../components/Menu.jsx';
 import Panel from '../components/Panel.jsx';
 import ListItem from '../components/ListItem.jsx';
 import { useOpeth } from '../context/OpethContext';
+import { Link } from 'react-router-dom';
 
 const filterOptions = [
   { label: 'All', value: 'all' },
@@ -95,7 +96,18 @@ function ListPage() {
           </p>
         </div>
 
-        {visibleRecords.length > 0 ? (
+        {opeth.length === 0 && (
+          <p className="text-muted">
+            Sua lista está vazia.{' '}
+            <Link to="/novo" className="font-bold text-primary hover:underline">
+              Cadastrar o primeiro álbum
+            </Link>
+          </p>
+        )}
+        {opeth.length > 0 && visibleRecords.length === 0 && (
+          <p className="text-muted">Nenhum álbum encontrado com essa busca.</p>
+        )}
+        {visibleRecords.length > 0 && (
           <ul>
             {visibleRecords.map((record) => (
               <ListItem
@@ -108,10 +120,6 @@ function ListPage() {
               />
             ))}
           </ul>
-        ) : (
-          <p className="py-8 text-center text-muted">
-            Nenhum álbum encontrado.
-          </p>
         )}
         <button
           type="button"

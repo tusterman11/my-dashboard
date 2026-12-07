@@ -12,11 +12,11 @@ function ListItem({ id, title, year, genre, onDelete }) {
         <p className="text-sm text-muted">{year}</p>
       </div>
       {onDelete && (
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1">
           <Link
             to={`/editar/${id}`}
             aria-label={`Edit ${title}`}
-            className="text-sm font-bold text-primary hover:underline"
+            className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-bold text-primary hover:underline"
           >
             Edit
           </Link>
@@ -24,7 +24,7 @@ function ListItem({ id, title, year, genre, onDelete }) {
             type="button"
             onClick={onDelete}
             aria-label={`Delete ${title}`}
-            className="text-sm font-bold text-danger hover:underline"
+            className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-bold text-danger hover:underline"
           >
             Delete
           </button>

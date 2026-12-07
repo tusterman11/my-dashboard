@@ -12,7 +12,7 @@ const filterOptions = [
 ];
 
 function ListPage() {
-  const { opeth } = useOpeth();
+  const { opeth, deleteOpeth, resetOpeth } = useOpeth();
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -32,6 +32,20 @@ function ListPage() {
       (firstRecord, secondRecord) =>
         Number(firstRecord.year) - Number(secondRecord.year),
     );
+
+  function handleDelete(record) {
+    if (
+      window.confirm(`Delete "${record.title}"? This action cannot be undone.`)
+    ) {
+      deleteOpeth(record.id);
+    }
+  }
+
+  function handleReset() {
+    if (window.confirm('Voltar para a lista inicial do arquivo de dados?')) {
+      resetOpeth();
+    }
+  }
 
   return (
     <>
@@ -86,9 +100,11 @@ function ListPage() {
             {visibleRecords.map((record) => (
               <ListItem
                 key={record.id}
+                id={record.id}
                 title={record.title}
                 year={record.year}
                 genre={record.genre}
+                onDelete={() => handleDelete(record)}
               />
             ))}
           </ul>
@@ -97,6 +113,13 @@ function ListPage() {
             Nenhum álbum encontrado.
           </p>
         )}
+        <button
+          type="button"
+          onClick={handleReset}
+          className="mt-4 text-sm text-muted underline hover:text-primary"
+        >
+          Restaurar dados iniciais
+        </button>
       </Panel>
     </>
   );

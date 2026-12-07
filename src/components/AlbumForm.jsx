@@ -4,11 +4,13 @@ import { Link } from 'react-router-dom';
 const inputClass =
   'mt-1 w-full rounded-lg border bg-background px-3 py-2 text-foreground focus:border-primary focus:outline-none';
 
-function AlbumForm({ onSave }) {
-  const [title, setTitle] = useState('');
-  const [year, setYear] = useState('');
-  const [era, setEra] = useState('');
-  const [genre, setGenre] = useState('');
+function AlbumForm({ onSave, initialValues, submitLabel = 'Save album' }) {
+  const [title, setTitle] = useState(initialValues?.title ?? '');
+  const [year, setYear] = useState(
+    initialValues ? String(initialValues.year) : '',
+  );
+  const [era, setEra] = useState(initialValues?.era ?? '');
+  const [genre, setGenre] = useState(initialValues?.genre ?? '');
   const [errors, setErrors] = useState({
     title: '',
     year: '',
@@ -149,7 +151,7 @@ function AlbumForm({ onSave }) {
           type="submit"
           className="rounded-lg bg-primary px-4 py-2 font-bold text-background hover:opacity-90"
         >
-          Save album
+          {submitLabel}
         </button>
         <Link to="/lista" className="text-muted hover:text-primary">
           Cancel

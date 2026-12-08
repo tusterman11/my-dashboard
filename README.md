@@ -1,6 +1,6 @@
 # Dashboard · Opeth Archive
 
-Painel mobile-first dedicado à discografia e à trajetória da banda Opeth. O projeto permite cadastrar, editar e excluir álbuns, buscar e filtrar a discografia, visualizar cards e um gráfico por eras musicais, além de consultar álbumes pela iTunes Search API.
+Painel mobile-first dedicado à discografia e à trajetória da banda Opeth. O projeto permite cadastrar, editar e excluir álbuns, buscar e filtrar a discografia, visualizar cards e um gráfico por eras musicais, além de consultar álbuns pela iTunes Search API.
 
 Projeto da UC15 do curso Técnico em Desenvolvimento de Sistemas do Senac.
 
@@ -8,7 +8,7 @@ Projeto da UC15 do curso Técnico em Desenvolvimento de Sistemas do Senac.
 
 ## Funcionalidades
 
-- cadastro, edição e exclusão de álbumes com confirmação antes de excluir
+- cadastro, edição e exclusão de álbuns com confirmação antes de excluir
 - validação de formulário com mensagens por campo
 - dados salvos no navegador com `localStorage`
 - busca por título ou ano e filtros por década
